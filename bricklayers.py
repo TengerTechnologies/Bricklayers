@@ -42,7 +42,7 @@ def process_gcode(input_file, layer_height, extrusion_multiplier):
     logging.info(f"Z-shift: {z_shift} mm, Layer height: {layer_height} mm")
 
     # Read the input G-code
-    with open(input_file, 'r') as infile:
+    with open(input_file, 'r', encoding='utf-8', errors='surrogateescape') as infile:
         lines = infile.readlines()
 
     # Identify the total number of layers by looking for `G1 Z` commands
@@ -122,7 +122,7 @@ def process_gcode(input_file, layer_height, extrusion_multiplier):
         modified_lines.append(line)
 
     # Overwrite the input file with the modified G-code
-    with open(input_file, 'w') as outfile:
+    with open(input_file, 'w', encoding='utf-8', errors='surrogateescape') as outfile:
         outfile.writelines(modified_lines)
 
     logging.info("G-code processing completed")
